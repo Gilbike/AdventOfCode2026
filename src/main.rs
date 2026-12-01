@@ -12,14 +12,14 @@ trait DaySolution {
 
 fn main() -> Result<(), &'static str> {
     let args: Vec<String> = env::args().collect();
-    if args.len() < 2 || args.len() > 3 {
+    if args.len() < 3 || args.len() > 4 {
         return Err("invalid args");
     }
 
-    let day = args[0].parse::<i32>().unwrap();
-    let part = args[1].parse::<i32>().unwrap();
+    let day = args[1].parse::<i32>().unwrap();
+    let part = args[2].parse::<i32>().unwrap();
 
-    let file_type = if args.len() == 3 { "test" } else { "input" };
+    let file_type = if args.len() == 4 { "test" } else { "input" };
 
     let lines: Vec<String> = fs::read_to_string(format!("./inputs/.{}.day{}", file_type, day))
         .expect("failed to read input file")
@@ -39,7 +39,7 @@ fn main() -> Result<(), &'static str> {
             _ => 0,
         };
 
-        print!("{}", result);
+        println!("{}", result);
 
         return Ok(());
     }
