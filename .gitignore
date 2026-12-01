@@ -2,3 +2,5 @@
 
 
 .aoc-tool.env
+
+.input.day*
