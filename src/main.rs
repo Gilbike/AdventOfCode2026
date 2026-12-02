@@ -1,11 +1,14 @@
 use std::{env, fs};
 
-use crate::day1::DayOne;
+use crate::{day1::DayOne, day2::DayTwo};
 
 mod day1;
+mod day2;
 
 trait DaySolution {
-    fn new(lines: Vec<String>) -> Self;
+    fn new(lines: Vec<String>) -> Self
+    where
+        Self: Sized;
     fn part_one(&mut self) -> i32;
     fn part_two(&mut self) -> i32;
 }
@@ -27,8 +30,9 @@ fn main() -> Result<(), &'static str> {
         .map(|line| line.to_string())
         .collect();
 
-    let solver = match day {
-        1 => Some(DayOne::new(lines)),
+    let solver: Option<Box<dyn DaySolution>> = match day {
+        1 => Some(Box::new(DayOne::new(lines))),
+        2 => Some(Box::new(DayTwo::new(lines))),
         _ => None,
     };
 
