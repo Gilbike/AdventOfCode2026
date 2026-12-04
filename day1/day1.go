@@ -20,11 +20,7 @@ func NewDayOne(lines []string) *DayOne {
 			// in theory it should not fail
 			continue
 		}
-		if _, exists := occurences[int(number)]; exists {
-			occurences[int(number)] += 1
-		} else {
-			occurences[int(number)] = 0
-		}
+		occurences[int(number)]++
 	}
 
 	keys := slices.Collect(maps.Keys(occurences))
